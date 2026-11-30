@@ -3,7 +3,7 @@
   "name": "hookdeck",
   "displayName": "Hookdeck",
   "description": "Receive, route and deliver webhooks with Hookdeck Event Gateway, send them to customers with Outpost, and debug deliveries with the hosted Hookdeck MCP.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "author": {
     "name": "Hookdeck",
     "email": "support@hookdeck.com",

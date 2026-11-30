@@ -1,6 +1,6 @@
 {
   "name": "hookdeck",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Receive, route and deliver webhooks with Hookdeck Event Gateway, send webhooks to customers with Outpost, get free test URLs with Inspect, and connect the hosted Hookdeck MCP server.",
   "mcpServers": {
     "hookdeck": {

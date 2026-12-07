@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- README and `event-gateway` now say the CLI's MCP servers (`hookdeck gateway mcp`, `hookdeck outpost mcp`) are deprecated and will be removed in Hookdeck CLI v4.0.0, and point to the hosted Hookdeck MCP; Outpost events are published with `hookdeck outpost publish`
 - Claude Code plugin manifest: `homepage` is https://hookdeck.com and the author email is support@hookdeck.com
 - Claude Code plugin manifest: `displayName` is "Hookdeck", the name on the listing, as Anthropic's plugin directory requires; version 0.3.1 in every manifest
 - `event-gateway` `authentication.md` and `inspect` `reading-requests.md` no longer include a `curl` pipeline or download command that the plugin directory flags as a download-and-run pattern; they link to the OpenAPI document and describe the plain GET instead

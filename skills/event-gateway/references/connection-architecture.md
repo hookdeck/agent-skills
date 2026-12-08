@@ -53,11 +53,13 @@ For **production**, the HTTP destination must be a **publicly reachable HTTPS** 
 hookdeck gateway connection upsert stripe-to-api \
   --source-name "stripe" \
   --source-type STRIPE \
-  --source-webhook-secret "whsec_..." \
+  --source-webhook-secret "$STRIPE_WEBHOOK_SECRET" \
   --destination-name "my-api" \
   --destination-type HTTP \
   --destination-url https://api.example.com/webhooks/stripe
 ```
+
+The user sets `STRIPE_WEBHOOK_SECRET` themselves; see [Keep secrets out of the chat](authentication.md#keep-secrets-out-of-the-chat).
 
 For **local dev** with `hookdeck listen`, use a **CLI** destination (see [03-listen.md](03-listen.md#local-delivery-listen-vs-http-destinations)), not HTTP to `localhost`.
 

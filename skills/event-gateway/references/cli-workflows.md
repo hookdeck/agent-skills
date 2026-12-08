@@ -68,7 +68,7 @@ from the environment when the flag is omitted:
 
 ```sh
 hookdeck ci                              # uses $HOOKDECK_API_KEY
-hookdeck ci --api-key <project-api-key>  # or pass it explicitly
+hookdeck ci --api-key "$OTHER_PROJECT_API_KEY"  # or another variable the user set
 hookdeck listen 3000 <source_name> --path /webhooks
 ```
 
@@ -194,11 +194,13 @@ With Source Authentication:
 hookdeck gateway connection upsert stripe-verified \
   --source-name "stripe" \
   --source-type STRIPE \
-  --source-webhook-secret "whsec_..." \
+  --source-webhook-secret "$STRIPE_WEBHOOK_SECRET" \
   --destination-name "my-api" \
   --destination-type HTTP \
   --destination-url https://api.example.com/webhooks
 ```
+
+The user sets `STRIPE_WEBHOOK_SECRET` themselves; see [Keep secrets out of the chat](authentication.md#keep-secrets-out-of-the-chat).
 
 With rules (filter, retry, transform) and optional rate limiting (verify exact flags with `hookdeck gateway connection upsert --help`):
 

@@ -126,11 +126,13 @@ Local dev with **`listen`**: use a **CLI** destination (same as above)—**not**
 hookdeck gateway connection upsert stripe-verified-local \
   --source-name "stripe" \
   --source-type STRIPE \
-  --source-webhook-secret "whsec_..." \
+  --source-webhook-secret "$STRIPE_WEBHOOK_SECRET" \
   --destination-name "cli-local" \
   --destination-type CLI \
   --destination-cli-path /webhooks
 ```
+
+Ask the user to set `STRIPE_WEBHOOK_SECRET` (the provider's signing secret) in their shell or `.env` rather than paste it into the chat; see [Keep secrets out of the chat](authentication.md#keep-secrets-out-of-the-chat).
 
 The `--source-type` flag uses a [Source Type](https://hookdeck.com/docs/sources#source-types) preset that auto-configures verification for that provider. See [authentication.md](authentication.md) for all options.
 

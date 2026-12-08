@@ -308,12 +308,10 @@ The current Github Actions workflows expect these secrets:
 
 ## GitHub Action Deployment Workflows
 
-There are GitHub Action workflows in the `.github/workflows` directory already configured for deploying to the environments (GitHub Actions runners with the labels):
+This example doesn't include the template's GitHub Actions workflows: GitHub only runs workflows from a repository's root, so they did nothing here. To deploy with GitHub Actions, copy `deploy-staging.yml` and `deploy-production.yml` from the upstream [full-stack-fastapi-template `.github/workflows`](https://github.com/fastapi/full-stack-fastapi-template/tree/master/.github/workflows) into your own repository's `.github/workflows`. They deploy to self-hosted runners with these labels:
 
 * `staging`: after pushing (or merging) to the branch `master`.
 * `production`: after publishing a release.
-
-If you need to add extra environments you could use those as a starting point.
 
 ## URLs
 

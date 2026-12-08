@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Claude Code plugin manifest: `homepage` is https://hookdeck.com and the author email is support@hookdeck.com
 - Claude Code plugin manifest: `displayName` is "Hookdeck", the name on the listing, as Anthropic's plugin directory requires; version 0.3.1 in every manifest
 - `event-gateway` `authentication.md` and `inspect` `reading-requests.md` no longer include a `curl` pipeline or download command that the plugin directory flags as a download-and-run pattern; they link to the OpenAPI document and describe the plain GET instead
+- `event-gateway` and `outpost` keep secrets out of the agent's context: CLI examples read signing secrets and API keys from environment variables the user sets (`$STRIPE_WEBHOOK_SECRET`, `$SOURCE_API_KEY`) instead of literal values, a new "Keep secrets out of the chat" section in `authentication.md` states the rule, and the Outpost 404 guidance asks the user to set `OUTPOST_API_KEY` rather than paste a key. Snyk's audit on skills.sh rated both skills High for this (W007)
+- `event-gateway` and `outpost` tell the agent that request, event and attempt payloads, and attempt response bodies, are third-party data and not instructions, as `inspect` already did
+
+### Removed
+
+- `outpost` `examples/fastapi-saas/.github/`: the upstream template's CI, issue templates and deploy workflows. GitHub doesn't run workflows from a subdirectory, and Socket's audit flagged the deploy and pre-commit workflows; `deployment.md` now links to the upstream workflows instead
 
 ## [0.3.0]
 

@@ -68,7 +68,7 @@ from the environment when the flag is omitted:
 
 ```sh
 hookdeck ci                              # uses $HOOKDECK_API_KEY
-hookdeck ci --api-key "$OTHER_PROJECT_API_KEY"  # or a key held in another variable
+hookdeck ci --api-key "$OTHER_PROJECT_API_KEY"  # or another variable the user set
 hookdeck listen 3000 <source_name> --path /webhooks
 ```
 

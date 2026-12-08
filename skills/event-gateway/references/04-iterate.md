@@ -81,7 +81,7 @@ When the `gateway_*` tools from the [Hookdeck MCP](https://hookdeck.com/docs/mcp
 1. Confirm `HOOKDECK_WEBHOOK_SECRET` is set correctly (Dashboard > Settings > Secrets > Webhook Signing Secret)
 2. Ensure you're using the raw request body, not parsed JSON
 3. Confirm base64 encoding (not hex) -- see [verification-code.md](verification-code.md) for details
-4. Check for leading/trailing whitespace in the secret value
+4. Check for leading/trailing whitespace in the secret value without printing it: `case "$HOOKDECK_WEBHOOK_SECRET" in [[:space:]]*|*[[:space:]]) echo "has whitespace";; *) echo ok;; esac`
 
 ## Replay Workflow
 

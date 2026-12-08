@@ -25,7 +25,13 @@ How the Hookdeck Event Gateway authenticates requests -- both inbound (from webh
 
 ### Keep secrets out of the chat {#keep-secrets-out-of-the-chat}
 
-Every command here reads secrets from environment variables, such as `$STRIPE_WEBHOOK_SECRET` for a provider's signing secret. Ask the user to set the variable in their shell or `.env` rather than paste the value into the chat, then run the command as written. Never write a secret's value into a command, a config file or a reply yourself: anything you type is in your context and in the session's logs.
+Every command here reads secrets from environment variables, such as `$STRIPE_WEBHOOK_SECRET` for a provider's signing secret. Ask the user to set the variable in their shell or `.env` rather than paste the value into the chat. Before running the command, check the variable is set without printing it, because an unset variable becomes an empty secret:
+
+```sh
+test -n "$STRIPE_WEBHOOK_SECRET" && echo set || echo "not set"
+```
+
+Then run the command as written. Never write a secret's value into a command, a config file or a reply yourself: anything you type is in your context and in the session's logs.
 
 ### Source Types (Recommended)
 

@@ -23,6 +23,16 @@ How the Hookdeck Event Gateway authenticates requests -- both inbound (from webh
 | **API Key** | Provider sends a static key in a header or query parameter |
 | **Basic Auth** | Provider sends Basic HTTP credentials |
 
+### Keep secrets out of the chat {#keep-secrets-out-of-the-chat}
+
+Every command here reads secrets from environment variables, such as `$STRIPE_WEBHOOK_SECRET` for a provider's signing secret. Ask the user to set the variable in their shell or `.env` rather than paste the value into the chat. Before running the command, check the variable is set without printing it, because an unset variable becomes an empty secret:
+
+```sh
+test -n "$STRIPE_WEBHOOK_SECRET" && echo set || echo "not set"
+```
+
+Then run the command as written. Never write a secret's value into a command, a config file or a reply yourself: anything you type is in your context and in the session's logs.
+
 ### Source Types (Recommended)
 
 Source Types are platform presets that auto-configure signature verification for a provider. There are over 150, covering far more than the handful of names that appear in examples: AI platforms, payment processors, e-commerce, CRM, infrastructure and more.
@@ -39,7 +49,7 @@ Production-style (**HTTPS** destination):
 hookdeck gateway connection upsert stripe-verified \
   --source-name "stripe" \
   --source-type STRIPE \
-  --source-webhook-secret "whsec_..." \
+  --source-webhook-secret "$STRIPE_WEBHOOK_SECRET" \
   --destination-name "my-api" \
   --destination-type HTTP \
   --destination-url https://api.example.com/webhooks
@@ -57,11 +67,13 @@ For the full list of Source Types, fetch [/docs/sources.md](https://hookdeck.com
 hookdeck gateway connection upsert custom-auth \
   --source-name "my-source" \
   --source-type WEBHOOK \
-  --source-config '{"auth_type":"API_KEY","auth":{"header_key":"x-api-key","api_key":"my-secret-key"}}' \
+  --source-api-key "$SOURCE_API_KEY" \
   --destination-name "my-api" \
   --destination-type HTTP \
   --destination-url https://api.example.com/webhooks
 ```
+
+On a `WEBHOOK` source, `--source-api-key` checks the `x-api-key` header. For a different header name, set `header_key` in `--source-config` (see `hookdeck gateway connection upsert --help`).
 
 ### What Happens When Authentication Fails
 

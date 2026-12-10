@@ -132,9 +132,9 @@ For apps that can't sign in with OAuth, like scripts or CI, send a key from **Ke
 | Set up an integration: create connections, build a handler, run `hookdeck listen`, integrate Outpost | **These skills**, which guide the agent through the CLI and API |
 | Create or change resources from your AI app | **Hookdeck MCP** with write access, or these skills for a guided CLI/API workflow |
 
-The hosted server has no `outpost_publish` tool, because publishing needs an Outpost project API key that a sign-in doesn't have. Publish events with the [Outpost API](https://hookdeck.com/docs/outpost/api).
+The hosted server has no `outpost_publish` tool, because publishing needs an Outpost project API key that a sign-in doesn't have. Publish events with the [Outpost API](https://hookdeck.com/docs/outpost/api) or `hookdeck outpost publish`, which needs a Project API key in `--api-key` or `HOOKDECK_API_KEY`.
 
-The MCP server built into the Hookdeck CLI (`hookdeck gateway mcp`) will be deprecated. If you use it, switch to `https://mcp.hookdeck.com`: tool names and inputs are the same, except that `outpost_publish` isn't served. See [Migrate from the CLI MCP](https://hookdeck.com/docs/mcp#migrate-from-the-cli-mcp).
+The MCP servers built into the Hookdeck CLI (`hookdeck gateway mcp` and `hookdeck outpost mcp`) are deprecated and will be removed in Hookdeck CLI v4.0.0. If you use one, switch to `https://mcp.hookdeck.com`: tool names and inputs are the same, except that `outpost_publish` isn't served. See [Migrate from the CLI MCP](https://hookdeck.com/docs/mcp#migrate-from-the-cli-mcp).
 
 ## Data and privacy
 

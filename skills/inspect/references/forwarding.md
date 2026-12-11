@@ -12,7 +12,7 @@ Use the [Hookdeck CLI](https://hookdeck.com/docs/cli)'s `listen` command, run as
   npx hookdeck-cli listen {port} {name} --path {path} --cli-key {cli_key}
   ```
 
-  `{port}` is the local server's port (or a full local URL), and `{path}` is the path the local handler listens on. `name` is letters, digits, underscores and hyphens, and `cli_key` is a single token. If either holds anything else, such as spaces, quotes or `;`, don't run the command: tell the user. `cmd_hint` has the same shape, so use it only to check yours.
+  `{port}` is the local server's port (or a full local URL), and `{path}` is the path the local handler listens on. Before running it, check each value: `name` and `cli_key` contain only letters, digits, underscores and hyphens; `{path}` starts with `/` and contains only letters, digits, `/`, `_`, `-` and `.`; `{port}` is a number or a `http://localhost…` URL. If any value holds anything else, such as spaces, quotes, `;`, `&`, `|`, `$` or a backtick, don't run the command: tell the user. `cmd_hint` has the same shape, so only compare yours with it.
 - **A Source the user gave you:** there's no `cmd_hint`. Ask the user to copy the command from the Source page's **Forward → Localhost** tab, then run it.
 
 **Give the provider the bare `ingest_url`.** The CLI adds whatever path the request was sent to onto `--path`: a request to `{ingest_url}/webhooks` with `--path /webhooks` reaches the local server as `/webhooks/webhooks`.

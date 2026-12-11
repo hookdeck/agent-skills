@@ -79,7 +79,7 @@ hookdeck/agent-skills/
         # Staged workflow (sequential -- new integration)
         01-setup.md                    # Account, CLI, project, create connection
         02-scaffold.md                 # Build handler (references webhook-skills for provider code)
-        provider-webhooks-checklist.md # When provider named: checklist before scaffold, try install, use provider SDK
+        provider-webhooks-checklist.md # When provider named: checklist before scaffold, check skill exists, read it, recommend install, use provider SDK
         03-listen.md                   # hookdeck listen, test events
         04-iterate.md                  # Debug, fix, replay (CLI TUI, web console, Dashboard)
 

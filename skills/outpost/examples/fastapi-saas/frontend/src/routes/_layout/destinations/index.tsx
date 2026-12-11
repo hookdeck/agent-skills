@@ -77,11 +77,14 @@ function TypeIcon({
   const schema = types?.find((t) => t.type === destType)
   if (schema?.icon) {
     return (
-      <span
-        className="h-8 w-8 flex items-center justify-center"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: icon SVG from Outpost API
-        dangerouslySetInnerHTML={{ __html: schema.icon }}
-      />
+      <span className="h-8 w-8 flex items-center justify-center">
+        {/* An SVG loaded through <img> cannot run script, unlike inline HTML */}
+        <img
+          src={`data:image/svg+xml;utf8,${encodeURIComponent(schema.icon)}`}
+          alt=""
+          className="h-full w-full object-contain"
+        />
+      </span>
     )
   }
   return <Webhook className="h-5 w-5 text-muted-foreground" />

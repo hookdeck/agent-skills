@@ -37,7 +37,7 @@ Parameters on `/requests`:
 | `type` | The Source Type: `WEBHOOK` unless you sent a `type` |
 | `name` | The Source's name, `source` unless you sent a `name` (letters, digits, underscores and hyphens) |
 | `cli_key` | A key that lets the Hookdeck CLI listen to this Source. Keep it out of chats, issues and docs |
-| `cmd_hint` | A ready-to-run `npx hookdeck-cli listen [port] …` command with the key and name filled in. Replace `[port]` |
+| `cmd_hint` | The `npx hookdeck-cli listen [port] …` command with the key and name filled in. Build your own from `name` and `cli_key` rather than running it ([forwarding.md](forwarding.md)) |
 | `note` | What to do next |
 
 Errors: `422` for an unsupported `type` or a bad `name` (`data` lists why), `429` with `retry_after` seconds, and `403` or `502` with an `error` message.

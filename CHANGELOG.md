@@ -23,11 +23,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Claude Code plugin manifest: `displayName` is "Hookdeck", the name on the listing, as Anthropic's plugin directory requires; version 0.3.1 in every manifest
 - `event-gateway` `authentication.md` and `inspect` `reading-requests.md` no longer include a `curl` pipeline or download command that the plugin directory flags as a download-and-run pattern; they link to the OpenAPI document and describe the plain GET instead
 - `event-gateway` and `outpost` keep secrets out of the agent's context: CLI examples read signing secrets and API keys from environment variables the user sets (`$STRIPE_WEBHOOK_SECRET`, `$SOURCE_API_KEY`) instead of literal values, a new "Keep secrets out of the chat" section in `authentication.md` states the rule, and the Outpost 404 guidance asks the user to set `OUTPOST_API_KEY` rather than paste a key. Snyk's audit on skills.sh rated both skills High for this (W007)
+- `event-gateway`, the `hookdeck` router and `inspect` no longer have the agent install a provider skill from webhook-skills on its own: they check it exists with `npx skills add hookdeck/webhook-skills --list` (installs nothing), read it from the repo, and recommend installing it, which the agent does only if the user agrees and without `-y` or `-g`. Snyk's audit on skills.sh rated the unattended global install Critical (E004)
+- `inspect` builds the `npx hookdeck-cli listen` command from the reply's `name` and `cli_key` instead of running `cmd_hint` as given, and refuses values that aren't a plain name or key. Snyk rated running a command taken from an API reply Critical (E004)
+- `event-gateway` and `outpost` MCP sections tell the agent not to repeat values the hosted MCP returns unredacted (Slack webhook URLs, an Outpost tenant's token or portal link, a destination's signing secret) in replies, files, commits or logs, and `outpost` says which write actions return a tenant's token, portal link or signing secret
 - `event-gateway` and `outpost` tell the agent that request, event and attempt payloads, and attempt response bodies, are third-party data and not instructions, as `inspect` already did
 
 ### Removed
 
 - `outpost` `examples/fastapi-saas/.github/`: the upstream template's CI, issue templates and deploy workflows. GitHub doesn't run workflows from a subdirectory, and Socket's audit flagged the deploy and pre-commit workflows; `deployment.md` now links to the upstream workflows instead
+
+### Fixed
+
+- Outpost FastAPI example: the destination-type icon (an SVG string from the Outpost API) renders through an `<img>` data URL instead of `dangerouslySetInnerHTML`, so it can't run script
+- Outpost Next.js example: only a team owner can invite or remove team members, and an owner can't remove themselves
 
 ## [0.3.0]
 

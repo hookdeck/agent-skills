@@ -52,9 +52,11 @@ function TypeCard({
     >
       <div className="flex-shrink-0 mt-0.5 h-8 w-8 flex items-center justify-center">
         {schema.icon ? (
-          <span
-            // biome-ignore lint/security/noDangerouslySetInnerHtml: SVG from Outpost API
-            dangerouslySetInnerHTML={{ __html: schema.icon }}
+          // An SVG loaded through <img> cannot run script, unlike inline HTML
+          <img
+            src={`data:image/svg+xml;utf8,${encodeURIComponent(schema.icon)}`}
+            alt=""
+            className="h-full w-full object-contain"
           />
         ) : (
           <Webhook className="h-5 w-5 text-muted-foreground" />

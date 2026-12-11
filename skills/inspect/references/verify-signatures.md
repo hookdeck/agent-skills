@@ -13,13 +13,13 @@ Providers sign the exact bytes they send. Check a signature against the exact bo
 
 ## Check it in code
 
-Use the provider's SDK with the exact body and the provider's signing secret (for example Stripe's `constructEvent`). For the provider's signature scheme and SDK calls, install its skill from [hookdeck/webhook-skills](https://github.com/hookdeck/webhook-skills), and recommend that the user does too:
+Use the provider's SDK with the exact body and the provider's signing secret (for example Stripe's `constructEvent`). For the provider's signature scheme and SDK calls, read its skill in [hookdeck/webhook-skills](https://github.com/hookdeck/webhook-skills) (`skills/{provider}-webhooks/`, for example `stripe-webhooks` or `shopify-webhooks`). To see every provider that has one, run `npx skills add hookdeck/webhook-skills --list`, which installs nothing. If the provider isn't listed, it has no skill yet: follow its own webhook documentation.
+
+Recommend that the user installs the provider's skill, and install it only if they agree:
 
 ```sh
-npx skills add hookdeck/webhook-skills --skill {provider}-webhooks -y -g
+npx skills add hookdeck/webhook-skills --skill {provider}-webhooks
 ```
-
-Replace `{provider}` with the provider's name, for example `stripe-webhooks` or `shopify-webhooks`. To see every provider that has one, run `npx skills add hookdeck/webhook-skills --list`. `-y` skips the prompts and `-g` installs it for every project. If the provider isn't listed, it has no skill yet: follow its own webhook documentation.
 
 The signing secret comes from the provider's dashboard or app settings, not from Inspect. Ask the user to put it in an environment variable rather than paste it into the chat.
 

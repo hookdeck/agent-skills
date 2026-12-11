@@ -156,7 +156,7 @@ When to use: the `gateway_*` tools from the [Hookdeck MCP](https://hookdeck.com/
 | Retry after a fix (write access) | `gateway_event_write` (`retry`), or `gateway_request_write` (`retry`) to route a request again |
 | Retry many events (write access) | `gateway_bulk_read` (`plan`, to see how many it touches), then `gateway_bulk_write` (`create`) |
 
-Call `gateway_help` for a tool's inputs and filters. Most credentials in answers come back as `[redacted]` (`raw_body` and secrets the server can't recognize don't), and write tools refuse `[redacted]` values, so don't copy them from a read answer into a write call.
+Call `gateway_help` for a tool's inputs and filters. Most credentials in answers come back as `[redacted]` (`raw_body` and secrets the server can't recognize don't), and write tools refuse `[redacted]` values, so don't copy them from a read answer into a write call. Don't repeat a value that did come back unredacted, such as a Slack webhook URL, in replies, files, commits or logs.
 
 ## CLI: list and inspect {#cli-querying}
 

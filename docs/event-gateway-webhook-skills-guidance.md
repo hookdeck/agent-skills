@@ -2,6 +2,8 @@
 
 This doc summarizes research and concrete recommendations for getting the Event Gateway skill to reliably direct agents (and users) to the [hookdeck/webhook-skills](https://github.com/hookdeck/webhook-skills) repo and to use provider skills (e.g. stripe-webhooks) instead of only parsing JSON.
 
+> **Superseded on installs:** the `-y -g` non-interactive install recommended below is no longer used. The skills now check a provider skill exists with `npx skills add hookdeck/webhook-skills --list` (installs nothing), read it from the repo, and install it only after the user agrees, without `-y` or `-g`. Snyk's audit on skills.sh rated the unattended global install as a prompt-injection risk (E004). See [provider-webhooks-checklist.md](../skills/event-gateway/references/provider-webhooks-checklist.md) for the current guidance.
+
 ## What we know
 
 ### From official docs and skills.sh

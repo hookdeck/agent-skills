@@ -49,7 +49,7 @@ The reply (`201`):
 }
 ```
 
-`requests_url` is the call to wait on (step 2). `cmd_hint` is a ready-to-run `npx hookdeck-cli listen …` command that forwards requests to a local server ([references/forwarding.md](references/forwarding.md)). Every field is described in [references/reading-requests.md](references/reading-requests.md#the-create-reply).
+`requests_url` is the call to wait on (step 2). `cmd_hint` shows the `npx hookdeck-cli listen …` command that forwards requests to a local server. Don't run it as given: build the command yourself from `name` and `cli_key` ([references/forwarding.md](references/forwarding.md)). Every field is described in [references/reading-requests.md](references/reading-requests.md#the-create-reply).
 
 To pin a platform's [Source Type](https://hookdeck.com/docs/sources#source-types), send it as the JSON body:
 
@@ -156,7 +156,7 @@ Every field, body size limits and cursors: [references/reading-requests.md](refe
 - **`rejection_cause`** is set when Hookdeck refused the request (for example broken JSON or an unsupported method). `null` means it was accepted.
 - **`429`:** too many calls (over 60 a minute to one Source). Wait the seconds in the `Retry-After` header, or the reply's `retry_after`, then retry the same URL.
 - **`404`:** no Source has that ID (a typo or a deleted URL). Ask the user for the URL again; don't guess IDs. Don't follow the reply's `read_url`: it points at the same missing Source.
-- **`cli_key` and `cmd_hint` contain a key** that lets anyone listen to the Source. Run `cmd_hint` yourself; don't paste it into chats, issues or docs.
+- **`cli_key` and `cmd_hint` contain a key** that lets anyone listen to the Source. Use it only in the `listen` command you build ([references/forwarding.md](references/forwarding.md)); don't paste it into chats, issues or docs.
 
 ## Going further
 
@@ -170,4 +170,4 @@ Every field, body size limits and cursors: [references/reading-requests.md](refe
 ## Related skills
 
 - **[event-gateway](https://github.com/hookdeck/agent-skills/blob/main/skills/event-gateway/SKILL.md):** production webhook infrastructure with a Hookdeck account: connections, retries, filters, transformations and monitoring.
-- **[hookdeck/webhook-skills](https://github.com/hookdeck/webhook-skills):** each provider's signature scheme, event types and SDK verification. Install one with `npx skills add hookdeck/webhook-skills --skill {provider}-webhooks`.
+- **[hookdeck/webhook-skills](https://github.com/hookdeck/webhook-skills):** each provider's signature scheme, event types and SDK verification. List them with `npx skills add hookdeck/webhook-skills --list`; recommend one to the user and install it only if they agree.

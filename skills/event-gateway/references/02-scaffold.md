@@ -8,9 +8,9 @@ If the user mentioned a specific provider (Stripe, Shopify, Chargebee, GitHub, P
 
 Follow [provider-webhooks-checklist.md](provider-webhooks-checklist.md). In short:
 
-- [ ] **Try installing the provider skill:** Run `npx skills add hookdeck/webhook-skills --skill {provider}-webhooks -y -g` (e.g. `stripe-webhooks`). Use `-y -g` for a non-interactive install. If it succeeds, the skill exists — then **read** its `references/verification.md` and examples. If it fails, the provider may not be in webhook-skills — look up the [repo](https://github.com/hookdeck/webhook-skills) or inform the user.
+- [ ] **Check the provider skill exists:** Run `npx skills add hookdeck/webhook-skills --list` (lists skills, installs nothing) and look for `{provider}-webhooks` (e.g. `stripe-webhooks`). If it isn't listed, the provider isn't in webhook-skills yet: tell the user.
 - [ ] **Read the provider skill:** Open that skill's `references/verification.md` and the framework example. Use the **provider SDK constructs** (e.g. Stripe `constructEvent`, Shopify HMAC)—do not only parse the JSON body.
-- [ ] **Recommend to the user:** Suggest installing the provider webhook skill for correct verification and event construction.
+- [ ] **Recommend to the user:** Suggest installing the provider webhook skill for correct verification and event construction, and install it only if the user says yes.
 - [ ] **Then scaffold:** Verify Hookdeck signature first, then use the provider skill's method for provider verification and event construction.
 
 ## Handler Structure
@@ -29,17 +29,15 @@ When the user is working with a provider (Stripe, Shopify, Chargebee, GitHub, Pa
 
 ### What to do
 
-1. **Try installing the provider skill first:** Run `npx skills add hookdeck/webhook-skills --skill {provider}-webhooks -y -g` (e.g. `stripe-webhooks`, `shopify-webhooks`). If install succeeds, **read** the skill before coding. If it fails, the provider may not be in webhook-skills — run `npx skills add hookdeck/webhook-skills --list` to see available skills, or open the [webhook-skills repo](https://github.com/hookdeck/webhook-skills) and look under `skills/` for a matching folder.
-2. **Use the provider skill in your handler:** Open that skill's `references/verification.md` and the framework example (e.g. `examples/express/`). Follow the provider's recommended method (provider SDK constructs: e.g. Stripe `constructEvent`, Shopify's `authenticate.webhook`, Chargebee Basic Auth). Do not only parse the JSON body.
-3. **Recommend to the user:** Tell the user you recommend installing the provider webhook skill, e.g. "For Stripe webhooks, I recommend installing the stripe-webhooks skill from webhook-skills for correct signature verification and event construction. Run: `npx skills add hookdeck/webhook-skills --skill stripe-webhooks -y -g` (omit `-y -g` for interactive install)."
+1. **Check the provider skill exists:** Run `npx skills add hookdeck/webhook-skills --list`, which lists the skills without installing anything, and look for `{provider}-webhooks` (e.g. `stripe-webhooks`, `shopify-webhooks`). If it isn't listed, the provider isn't in webhook-skills yet: tell the user, and use the provider's own docs.
+2. **Use the provider skill in your handler:** Open that skill's `references/verification.md` and the framework example (e.g. `examples/express/`), from the installed skill or from `skills/{provider}-webhooks/` in the [webhook-skills repo](https://github.com/hookdeck/webhook-skills). Follow the provider's recommended method (provider SDK constructs: e.g. Stripe `constructEvent`, Shopify's `authenticate.webhook`, Chargebee Basic Auth). Do not only parse the JSON body.
+3. **Recommend to the user, and install only if they agree:** e.g. "For Stripe webhooks, I recommend installing the stripe-webhooks skill from webhook-skills for correct signature verification and event construction. Shall I run `npx skills add hookdeck/webhook-skills --skill stripe-webhooks`, or would you like to run it yourself?" Installing changes the user's agent setup, so don't install without the user's OK and don't add `-y` or `-g`.
 
 ```sh
-# --list exits before install prompts; no -y/-g needed.
+# Lists the skills in webhook-skills; installs nothing
 npx skills add hookdeck/webhook-skills --list
-# Use -y -g on --skill so install does not prompt (agents, scripts, CI). Omit for interactive install.
-npx skills add hookdeck/webhook-skills --skill stripe-webhooks -y -g
-npx skills add hookdeck/webhook-skills --skill shopify-webhooks -y -g
-npx skills add hookdeck/webhook-skills --skill chargebee-webhooks -y -g
+# Installs one provider skill: run only after the user agrees
+npx skills add hookdeck/webhook-skills --skill stripe-webhooks
 ```
 
 Each provider skill includes verification code, event types, and framework examples. After verifying the Hookdeck signature (this skill), use the **provider skill** to verify the event came from the provider and to construct the event using the provider's SDK.

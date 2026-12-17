@@ -369,6 +369,15 @@ export const updateAccount = validatedActionWithUser(
   }
 );
 
+async function isTeamOwner(userId: number, teamId: number) {
+  const [membership] = await db
+    .select({ role: teamMembers.role })
+    .from(teamMembers)
+    .where(and(eq(teamMembers.userId, userId), eq(teamMembers.teamId, teamId)))
+    .limit(1);
+  return membership?.role === 'owner';
+}
+
 const removeTeamMemberSchema = z.object({
   memberId: z.number()
 });
@@ -383,6 +392,10 @@ export const removeTeamMember = validatedActionWithUser(
       return { error: 'User is not part of a team' };
     }
 
+    if (!(await isTeamOwner(user.id, userWithTeam.teamId))) {
+      return { error: 'Only team owners can remove team members' };
+    }
+
     // Capture who is being removed before the delete
     const [removedMember] = await db
       .select({ userId: teamMembers.userId, role: teamMembers.role })
@@ -394,6 +407,11 @@ export const removeTeamMember = validatedActionWithUser(
         )
       )
       .limit(1);
+
+    // An owner removing themselves could leave the team without an owner
+    if (removedMember?.userId === user.id) {
+      return { error: 'You cannot remove yourself from the team' };
+    }
 
     await db
       .delete(teamMembers)
@@ -438,6 +456,10 @@ export const inviteTeamMember = validatedActionWithUser(
 
     if (!userWithTeam?.teamId) {
       return { error: 'User is not part of a team' };
+    }
+
+    if (!(await isTeamOwner(user.id, userWithTeam.teamId))) {
+      return { error: 'Only team owners can invite team members' };
     }
 
     const existingMember = await db

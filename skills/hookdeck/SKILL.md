@@ -14,7 +14,7 @@ description: "Routes to the correct Hookdeck product skill. Covers Event Gateway
 | **Send webhooks/events to customers** | outpost |
 | **Get a free webhook test URL, or see what a webhook sent (no account)** | inspect |
 
-Both event-gateway and inspect can forward webhooks to localhost. With no Hookdeck account, or when the user just needs a URL, use inspect. For a lasting setup with an account, use event-gateway.
+Both event-gateway and inspect can forward webhooks to localhost. When the user just needs a URL, use inspect. For a lasting setup, use event-gateway, even with no Hookdeck account or API key: an agent can create an account itself, with no browser, by following [agent sign-up (auth.md)](https://hookdeck.com/auth.md).
 
 ## Event Gateway
 

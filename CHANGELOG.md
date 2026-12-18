@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `event-gateway` and `hookdeck`: with no API key and no logged-in CLI, point the agent at [agent sign-up (auth.md)](https://hookdeck.com/auth.md) to create an agent account or request access to the user's account, instead of asking the user to sign up in a browser or find a key. `hookdeck` no longer sends every no-account case to `inspect`
+- `event-gateway`: non-interactive CLI login is split by credential. `hookdeck ci` for a Project API key, `hookdeck login --cli-key` (CLI v2.5.0 or later) for an access token from agent sign-up. The note telling agents not to rely on `--cli-key` predates agent sign-up and is gone
 - README and `event-gateway` now say the CLI's MCP servers (`hookdeck gateway mcp`, `hookdeck outpost mcp`) are deprecated and will be removed in Hookdeck CLI v4.0.0, and point to the hosted Hookdeck MCP; Outpost events are published with `hookdeck outpost publish`
 - Claude Code plugin manifest: `homepage` is https://hookdeck.com and the author email is support@hookdeck.com
 - Claude Code plugin manifest: `displayName` is "Hookdeck", the name on the listing, as Anthropic's plugin directory requires; version 0.3.1 in every manifest

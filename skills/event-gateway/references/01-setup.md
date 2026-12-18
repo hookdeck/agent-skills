@@ -58,7 +58,7 @@ hookdeck login
 hookdeck listen 3000
 ```
 
-Or create a [Hookdeck account](https://dashboard.hookdeck.com) first, then log in.
+Or create a [Hookdeck account](https://dashboard.hookdeck.com) first, then log in. An agent with no browser, and no API key from the user, creates the account itself with [agent sign-up (auth.md)](https://hookdeck.com/auth.md) instead.
 
 ## Create a Connection
 
@@ -143,7 +143,7 @@ The `--source-type` flag uses a [Source Type](https://hookdeck.com/docs/sources#
 | `HOOKDECK_API_KEY` | API key for programmatic access. Found in [Dashboard > Settings > Secrets](https://dashboard.hookdeck.com/settings/project/secrets). |
 | `HOOKDECK_WEBHOOK_SECRET` | Signing secret for verifying the [Hookdeck Signature](https://hookdeck.com/docs/authentication#hookdeck-webhook-signature-verification) on forwarded events. Found in the same settings page. |
 
-Set these in your environment or `.env` file. Interactive CLI use authenticates via `hookdeck login` and does not need `HOOKDECK_API_KEY`. Without a browser or a TTY, run [`hookdeck ci`](cli-workflows.md#non-interactive-environments) instead, which reads `HOOKDECK_API_KEY` and exchanges it for CLI credentials.
+Set these in your environment or `.env` file. Interactive CLI use authenticates via `hookdeck login` and does not need `HOOKDECK_API_KEY`. Without a browser or a TTY, run [`hookdeck ci`](cli-workflows.md#non-interactive-environments) instead, which reads `HOOKDECK_API_KEY` and exchanges it for CLI credentials. With no API key, an agent gets an access token from [agent sign-up (auth.md)](https://hookdeck.com/auth.md) and logs the CLI in with `hookdeck login --cli-key` instead: `hookdeck ci` takes only a Project API key.
 
 ## Next Step
 

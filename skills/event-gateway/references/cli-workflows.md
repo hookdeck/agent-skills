@@ -73,14 +73,7 @@ hookdeck listen 3000 <source_name> --path /webhooks
 ```
 
 It exchanges the Project API key for CLI credentials and saves them, so subsequent
-commands are authenticated.
-
-**No API key?** Don't ask the user to sign up in a browser or copy a key from the
-dashboard. Follow [agent sign-up (auth.md)](https://hookdeck.com/auth.md) to register an
-agent account, which works right away, or to request access to the user's existing
-account. It returns an access token and gives the exact command to log the CLI in with
-it; use that command as written, whatever the note on `--cli-key` below says. The user
-claims an agent account within 14 days to keep it; auth.md covers the claim. `--name` labels the run in the dashboard, and `--local`
+commands are authenticated. `--name` labels the run in the dashboard, and `--local`
 writes credentials to `.hookdeck/config.toml` in the working directory rather than the
 user's home.
 
@@ -88,6 +81,15 @@ Recent CLI versions also accept `hookdeck login --cli-key <cli-key>`, and `liste
 itself falls back to `HOOKDECK_API_KEY`. **Do not rely on either when the CLI version
 is unknown**: `hookdeck ci` has been the non-interactive route for longer and works
 either way.
+
+**No API key?** Don't ask the user to sign up in a browser or copy a key from the
+dashboard. Follow [agent sign-up (auth.md)](https://hookdeck.com/auth.md) to register an
+agent account, which works right away, or to request access to the user's existing
+account; auth.md also covers how the user keeps an agent account. Its access token is a
+CLI key, not a Project API key, so `hookdeck ci` can't use it. Log the CLI in with
+`hookdeck login --cli-key`, as auth.md shows. That saves the login from CLI v2.5.0: check
+`hookdeck version`, and update an older CLI first (see
+[installation](https://hookdeck.com/docs/cli.md#installation)).
 
 **Authenticate first, then check it worked.** With no credentials the CLI creates a
 temporary guest account and carries on, so `hookdeck listen` appears to work while

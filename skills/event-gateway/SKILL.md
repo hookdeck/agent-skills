@@ -23,8 +23,8 @@ CLI command, authenticate one of two ways:
 - **No API key and no logged-in CLI:** don't stop to ask the user to sign up in a
   browser or find a key. Follow [agent sign-up (auth.md)](https://hookdeck.com/auth.md):
   you register an agent account that works right away, or request access to the user's
-  existing account. It gives you an access token and the command that logs the CLI in
-  with it. The user claims an agent account within 14 days to keep it.
+  existing account. It gives you an access token and shows how to log the CLI in with
+  it (`hookdeck login --cli-key`, not `hookdeck ci`), and how the user keeps the account.
 
 Then confirm:
 

@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `event-gateway` and `hookdeck`: with no API key and no logged-in CLI, point the agent at [agent sign-up (auth.md)](https://hookdeck.com/auth.md) to create an agent account or request access to the user's account, instead of asking the user to sign up in a browser or find a key. `hookdeck` no longer sends every no-account case to `inspect`
+
 - Gemini CLI extension (`gemini-extension.json`) and Antigravity plugin (`.antigravity-plugin/plugin.json` and `mcp_config.json`). Both bundle the skills and the hosted Hookdeck MCP server, named `hookdeck`, and sign in with OAuth
 - Listing fields in the Claude Code plugin manifest for Anthropic's plugin directory: `repository`, `documentationUrl` (MCP & Skills docs), `supportUrl` (Hookdeck contact page) and `termsOfServiceUrl`
 - `icon` in the Claude Code plugin manifest (`assets/logo.svg`), for the listing in Anthropic's plugin directory

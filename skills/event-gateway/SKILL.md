@@ -15,16 +15,24 @@ See [references/referencing-docs.md](references/referencing-docs.md) for how to 
 
 ## Authenticating without a browser (agents, CI, sandboxes)
 
-`hookdeck login` needs a browser and `hookdeck login -i` needs a TTY. Use
-**`hookdeck ci`**, which reads `HOOKDECK_API_KEY` from the environment, before any
-other CLI command:
+`hookdeck login` needs a browser and `hookdeck login -i` needs a TTY. Before any other
+CLI command, authenticate one of two ways:
+
+- **`HOOKDECK_API_KEY` is set:** run **`hookdeck ci`**, which reads it from the
+  environment and exchanges the Project API key for CLI credentials.
+- **No API key and no logged-in CLI:** don't stop to ask the user to sign up in a
+  browser or find a key. Follow [agent sign-up (auth.md)](https://hookdeck.com/auth.md):
+  you register an agent account that works right away, or request access to the user's
+  existing account. It gives you an access token and the command that logs the CLI in
+  with it. The user claims an agent account within 14 days to keep it.
+
+Then confirm:
 
 ```sh
-hookdeck ci        # exchanges the Project API key for CLI credentials
 hookdeck whoami    # confirm the expected organization and project
 ```
 
-Without this the CLI creates a temporary guest account and keeps going, so commands
+Without either, the CLI creates a temporary guest account and keeps going, so commands
 appear to succeed against a project the user cannot see. See
 [references/cli-workflows.md#non-interactive-environments](references/cli-workflows.md#non-interactive-environments).
 

@@ -16,15 +16,18 @@ See [references/referencing-docs.md](references/referencing-docs.md) for how to 
 ## Authenticating without a browser (agents, CI, sandboxes)
 
 `hookdeck login` needs a browser and `hookdeck login -i` needs a TTY. Before any other
-CLI command, authenticate one of two ways:
+CLI command, log the CLI in with the credential you have. Each command takes one kind of
+credential only:
 
-- **`HOOKDECK_API_KEY` is set:** run **`hookdeck ci`**, which reads it from the
-  environment and exchanges the Project API key for CLI credentials.
-- **No API key and no logged-in CLI:** don't stop to ask the user to sign up in a
-  browser or find a key. Follow [agent sign-up (auth.md)](https://hookdeck.com/auth.md):
-  you register an agent account that works right away, or request access to the user's
-  existing account. It gives you an access token and shows how to log the CLI in with
-  it (`hookdeck login --cli-key`, not `hookdeck ci`), and how the user keeps the account.
+| Credential | Command |
+|------------|---------|
+| Project API key in `HOOKDECK_API_KEY` | `hookdeck ci` |
+| Access token from [agent sign-up (auth.md)](https://hookdeck.com/auth.md) | `hookdeck login --cli-key <access_token>` (CLI v2.5.0 or later) |
+
+With neither, don't stop to ask the user to sign up in a browser or find a key. Follow
+[agent sign-up (auth.md)](https://hookdeck.com/auth.md): you register an agent account
+that works right away, or request access to the user's existing account, and get an
+access token. auth.md also covers how the user keeps an agent account.
 
 Then confirm:
 
@@ -32,7 +35,7 @@ Then confirm:
 hookdeck whoami    # confirm the expected organization and project
 ```
 
-Without either, the CLI creates a temporary guest account and keeps going, so commands
+Without a login, the CLI creates a temporary guest account and keeps going, so commands
 appear to succeed against a project the user cannot see. See
 [references/cli-workflows.md#non-interactive-environments](references/cli-workflows.md#non-interactive-environments).
 

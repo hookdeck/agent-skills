@@ -63,8 +63,16 @@ hookdeck whoami    # Show current user and project
 ### Agents, CI and other non-interactive environments {#non-interactive-environments}
 
 `hookdeck login` needs a browser and `hookdeck login -i` needs a TTY, so neither works
-unattended. **`hookdeck ci` is the supported path**, and it reads `HOOKDECK_API_KEY`
-from the environment when the flag is omitted:
+unattended. Log the CLI in with the credential you have. Each command takes one kind of
+credential only:
+
+| Credential | Command |
+|------------|---------|
+| Project API key | `hookdeck ci` |
+| Access token from [agent sign-up (auth.md)](https://hookdeck.com/auth.md) | `hookdeck login --cli-key <access_token>` |
+
+**Project API key: `hookdeck ci`.** It reads `HOOKDECK_API_KEY` from the environment
+when the flag is omitted:
 
 ```sh
 hookdeck ci                              # uses $HOOKDECK_API_KEY
@@ -75,21 +83,26 @@ hookdeck listen 3000 <source_name> --path /webhooks
 It exchanges the Project API key for CLI credentials and saves them, so subsequent
 commands are authenticated. `--name` labels the run in the dashboard, and `--local`
 writes credentials to `.hookdeck/config.toml` in the working directory rather than the
-user's home.
+user's home. Recent CLI versions also let `listen` fall back to `HOOKDECK_API_KEY`; don't
+rely on that when the CLI version is unknown, and run `hookdeck ci` first.
 
-Recent CLI versions also accept `hookdeck login --cli-key <cli-key>`, and `listen`
-itself falls back to `HOOKDECK_API_KEY`. **Do not rely on either when the CLI version
-is unknown**: `hookdeck ci` has been the non-interactive route for longer and works
-either way.
+**Agent access token: `hookdeck login --cli-key`.** An access token from agent sign-up is
+a CLI key, not a Project API key, so `hookdeck ci` rejects it:
 
-**No API key?** Don't ask the user to sign up in a browser or copy a key from the
+```sh
+hookdeck login --cli-key <access_token>
+```
+
+This saves the login from CLI v2.5.0: check `hookdeck version`, and update an older CLI
+first (see [installation](https://hookdeck.com/docs/cli.md#installation)). After the user
+claims an agent account, the old token stops working; log in again with the new one, as
+auth.md describes.
+
+**Neither?** Don't ask the user to sign up in a browser or copy a key from the
 dashboard. Follow [agent sign-up (auth.md)](https://hookdeck.com/auth.md) to register an
 agent account, which works right away, or to request access to the user's existing
-account; auth.md also covers how the user keeps an agent account. Its access token is a
-CLI key, not a Project API key, so `hookdeck ci` can't use it. Log the CLI in with
-`hookdeck login --cli-key`, as auth.md shows. That saves the login from CLI v2.5.0: check
-`hookdeck version`, and update an older CLI first (see
-[installation](https://hookdeck.com/docs/cli.md#installation)).
+account. It gives you the access token above, and covers how the user keeps an agent
+account.
 
 **Authenticate first, then check it worked.** With no credentials the CLI creates a
 temporary guest account and carries on, so `hookdeck listen` appears to work while
@@ -97,7 +110,7 @@ operating on a project the user cannot see, with no delivery history, retries or
 triggers:
 
 ```sh
-hookdeck ci
+hookdeck ci                              # or: hookdeck login --cli-key <access_token>
 hookdeck whoami   # confirm the expected organization and project
 ```
 
